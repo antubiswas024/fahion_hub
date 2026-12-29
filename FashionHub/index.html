@@ -88,9 +88,7 @@
         <img src="Fashion_Image/mohamad-khosravi-Ll6ggwPpKIo-unsplash.jpg" alt="hero-image">
     </div>
    </section>
-  
 
-   
    <!-- Claude AI change START: marquee (cholonto lekha). Duita same group, jate fake na dekhay -->
    <div class="marquee">
         <div class="marquee-group"><span>NEW COLLECTION</span><span>✦</span><span>PREMIUM QUALITY</span><span>✦</span><span>MEN &amp; WOMEN</span><span>✦</span><span>LIMITED EDITION</span><span>✦</span></div>
@@ -283,7 +281,47 @@
 
    <!-- RATING -->
     
-   <section class="rating-section">
+   <!-- Claude AI change: notun Shirt, Three Piece, Sunglass card -->
+<section class="products">
+    <div class="section-title"><h2>Shirt, Three Piece, Bag &amp; Sunglass</h2></div>
+    <div class="producte-grid">
+        <div class="product-card" data-page="shirt.html">
+            <img src="Fashion_Image/shirt_1.jpg" alt="Shirt Collection" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20300%20400%27%3E%3Crect%20width%3D%27300%27%20height%3D%27400%27%20fill%3D%27%23e4d7ca%27%2F%3E%3Ctext%20x%3D%27150%27%20y%3D%27205%27%20text-anchor%3D%27middle%27%20font-size%3D%2722%27%20fill%3D%27%23641f27%27%3Eshirt_1.jpg%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="product-info">
+                <span>Men's Wear</span>
+                <h3>Shirt Collection</h3>
+                <div class="product-bottom"><strong>৳ 1,450</strong><button class="cart-btn">Add To Cart</button></div>
+            </div>
+        </div>
+        <div class="product-card" data-page="threepiece.html">
+            <img src="Fashion_Image/threepiece_1.jpg" alt="Three Piece Collection" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20300%20400%27%3E%3Crect%20width%3D%27300%27%20height%3D%27400%27%20fill%3D%27%23e4d7ca%27%2F%3E%3Ctext%20x%3D%27150%27%20y%3D%27205%27%20text-anchor%3D%27middle%27%20font-size%3D%2722%27%20fill%3D%27%23641f27%27%3Ethreepiece_1.jpg%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="product-info">
+                <span>Women's Wear</span>
+                <h3>Three Piece Collection</h3>
+                <div class="product-bottom"><strong>৳ 1,850</strong><button class="cart-btn">Add To Cart</button></div>
+            </div>
+        </div>
+        <!-- Claude AI change: Bag card -->
+        <div class="product-card" data-page="bag.html">
+            <img src="Fashion_Image/bag_1.jpg" alt="Bag Collection" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20300%20400%27%3E%3Crect%20width%3D%27300%27%20height%3D%27400%27%20fill%3D%27%23e4d7ca%27%2F%3E%3Ctext%20x%3D%27150%27%20y%3D%27205%27%20text-anchor%3D%27middle%27%20font-size%3D%2722%27%20fill%3D%27%23641f27%27%3Ebag_1.jpg%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="product-info">
+                <span>Women's Accessories</span>
+                <h3>Bag Collection</h3>
+                <div class="product-bottom"><strong>৳ 2,500</strong><button class="cart-btn">Add To Cart</button></div>
+            </div>
+        </div>
+        <div class="product-card" data-page="sunglass.html">
+            <img src="Fashion_Image/sunglass_1.jpg" alt="Sunglass Collection" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20300%20400%27%3E%3Crect%20width%3D%27300%27%20height%3D%27400%27%20fill%3D%27%23e4d7ca%27%2F%3E%3Ctext%20x%3D%27150%27%20y%3D%27205%27%20text-anchor%3D%27middle%27%20font-size%3D%2722%27%20fill%3D%27%23641f27%27%3Esunglass_1.jpg%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="product-info">
+                <span>Men's Accessories</span>
+                <h3>Sunglass Collection</h3>
+                <div class="product-bottom"><strong>৳ 850</strong><button class="cart-btn">Add To Cart</button></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="rating-section">
     <div class="section-title">
         <span>Customer Love</span>
         <h2>What They Say</h2>
@@ -398,7 +436,8 @@
             const name = card.querySelector("h3").textContent;
             let page = "";
             // Claude AI change: Fragrance card perfume.html e jabe
-            if (/fragrance/i.test(card.querySelector(".product-info span").textContent)) page = "perfume.html";
+            if (card.dataset.page) page = card.dataset.page;
+            else if (/fragrance/i.test(card.querySelector(".product-info span").textContent)) page = "perfume.html";
             else if (/blazz?er/i.test(name)) page = "blazer.html";
             else if (/jacket|coat/i.test(name)) page = "jacket.html";
             else if (/dress|summer/i.test(name)) page = "dress.html";

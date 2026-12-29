@@ -25,6 +25,30 @@
         return e;
     }
 
+    // Claude AI change START: WhatsApp order form
+    const SHOP_NUMBER = "8801644356702";   // ekhane tomar WhatsApp number boshao (880 diye, + chara)
+
+    const form = document.createElement("form");
+    form.style.cssText = "display:flex;flex-direction:column;gap:8px;margin-top:14px";
+    form.innerHTML = '<input name="customer" placeholder="Your Name" required><input name="phone" type="tel" placeholder="Contact Number" required><textarea name="address" placeholder="Address" rows="2" required></textarea><button type="submit" class="cart-btn2">WhatsApp এ অর্ডার করুন</button><small></small>';
+    form.querySelectorAll("input,textarea").forEach(f => f.style.cssText = "padding:9px;border:1px solid #e4d7ca;border-radius:10px;font-size:.85rem");
+    form.querySelector("button").style.cssText = "padding:11px;background:#641f27;color:#fff;border-radius:20px";
+
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!/^\d{11,15}$/.test(SHOP_NUMBER)) {
+            form.querySelector("small").textContent = "cart.js এ আগে দোকানের WhatsApp নম্বর বসাও";
+            return;
+        }
+        const data = new FormData(form);
+        const lines = cart.map(i => i.name + " x " + i.qty + " = ৳ " + i.price * i.qty);
+        const total = cart.reduce((n, i) => n + i.price * i.qty, 0);
+        const message = ["নতুন অর্ডার - FashionHub", ...lines, "মোট: ৳ " + total,
+            "নাম: " + data.get("customer"), "ফোন: " + data.get("phone"), "ঠিকানা: " + data.get("address")].join("\n");
+        window.open("https://wa.me/" + SHOP_NUMBER + "?text=" + encodeURIComponent(message), "_blank");
+    });
+    // Claude AI change END
+
     function draw() {
         try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {}
         count.textContent = cart.reduce((n, i) => n + i.qty, 0);
@@ -39,6 +63,7 @@
         });
         const total = cart.reduce((n, i) => n + i.price * i.qty, 0);
         panel.append(el("strong", "Total: ৳ " + total.toLocaleString("en-US"), "display:block;margin-top:12px;color:#641f27"));
+        if (cart.length) panel.append(form);
     }
 
     document.querySelectorAll(".cart-btn").forEach(button => {
