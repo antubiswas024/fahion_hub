@@ -35,6 +35,18 @@
     .product-bottom strong{ font-size: .75rem; }
     .cart-btn{ width: 100%; padding: 6px 2px; font-size: .55rem; }
 }
+
+/* Claude AI change: mobile e 1 sarite 1 ta product */
+@media(max-width:650px){
+    .category-page{ padding-left: 6%; padding-right: 6%; }
+    .category-page .producte-grid{ grid-template-columns: 1fr; gap: 18px; }
+    .product-card{ border-radius: 22px; }
+    .product-info{ padding: 16px; }
+    .product-info h3{ font-size: 1rem; margin: 7px 0 14px; min-height: 0; }
+    .product-bottom{ flex-direction: row; gap: 10px; }
+    .product-bottom strong{ font-size: 1.1rem; }
+    .cart-btn{ width: auto; padding: 9px 15px; font-size: .75rem; }
+}
 </style>
 </head>
 <body>

@@ -67,12 +67,28 @@
     }
 
     document.querySelectorAll(".cart-btn").forEach(button => {
+        // Claude AI change START: Add To Cart er pashe plus / minus
+        const box = el("div", "");
+        box.className = "qty-box";
+        const minus = el("button", "−"), num = el("span", "1"), plus = el("button", "+");
+        minus.type = plus.type = "button";
+        minus.setAttribute("aria-label", "Komao");
+        plus.setAttribute("aria-label", "Barao");
+        minus.onclick = () => num.textContent = Math.max(1, Number(num.textContent) - 1);
+        plus.onclick = () => num.textContent = Number(num.textContent) + 1;
+        box.append(minus, num, plus);
+        box.addEventListener("click", event => event.stopPropagation());   // page jeno na khule
+        // Claude AI change: home page e (jekhane .hero ache) plus / minus dekhabe na, shudhu vitorer page e
+        if (!document.querySelector(".hero")) button.before(box);
+        // Claude AI change END
         button.addEventListener("click", () => {
+            const qty = Number(num.textContent);
             const card = button.closest(".product-card");
             const name = card.querySelector("h3").textContent.trim();
             const price = Number(card.querySelector("strong").textContent.replace(/[^0-9]/g, ""));
             const old = cart.find(i => i.name === name && i.price === price);
-            if (old) old.qty++; else cart.push({ name, price, qty: 1 });
+            if (old) old.qty += qty; else cart.push({ name, price, qty });   // Claude AI change
+            num.textContent = 1;
             draw();
             button.textContent = "Added ✓";
             setTimeout(() => button.textContent = "Add To Cart", 1000);

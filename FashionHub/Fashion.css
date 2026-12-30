@@ -785,3 +785,28 @@ body{ overflow-x: hidden; }
 /* Claude AI change: jacket / dress / blazer page */
 .category-page{ padding-top: 40px; min-height: 100vh; }
 .back-link{ display: inline-block; margin-bottom: 25px; }
+
+/* Claude AI change START: wishlist */
+.product-card.liked .wishlist{ background: var(--red); color: #fff; }
+body.show-liked .product-card:not(.liked),
+body.show-liked .products.no-liked{ display: none; }
+/* Claude AI change END */
+
+/* Claude AI change START: plus / minus */
+.product-bottom{ flex-wrap: wrap; }
+.qty-box{ display: flex; align-items: center; margin-left: auto; border: 1px solid var(--border); border-radius: 20px; background: #fff; }
+.qty-box button{ width: 30px; height: 32px; background: none; color: var(--red); font-size: 1.1rem; }
+.qty-box span{ min-width: 22px; text-align: center; font-size: .85rem; font-weight: 600; }
+/* Claude AI change END */
+
+/* Claude AI change START: plus / minus ar Add To Cart er design */
+.product-bottom:has(.qty-box){ row-gap: 14px; }
+.product-bottom:has(.qty-box) strong{ font-size: 1.3rem; }
+.qty-box{ gap: 6px; padding: 4px; background: var(--begie); border: 0; border-radius: 30px; }
+.qty-box button{ width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(60,25,25,.18); transition: .2s; }
+.qty-box button:hover{ background: var(--red); color: #fff; }
+.qty-box button:active{ transform: scale(.9); }
+.qty-box span{ min-width: 26px; font-size: .95rem; }
+.qty-box + .cart-btn{ width: 100%; padding: 13px; font-size: .85rem; font-weight: 600; letter-spacing: .5px; transition: .2s; }
+.qty-box + .cart-btn:hover{ box-shadow: 0 8px 18px rgba(100,31,39,.35); transform: translateY(-2px); }
+/* Claude AI change END */
