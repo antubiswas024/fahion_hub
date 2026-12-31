@@ -45,6 +45,13 @@
         const total = cart.reduce((n, i) => n + i.price * i.qty, 0);
         const message = ["নতুন অর্ডার - FashionHub", ...lines, "মোট: ৳ " + total,
             "নাম: " + data.get("customer"), "ফোন: " + data.get("phone"), "ঠিকানা: " + data.get("address")].join("\n");
+        // Claude AI change START: order Google Sheet e save kora
+        const SHEET_URL = "";   // ekhane Apps Script er Web app URL boshao
+        if (SHEET_URL) fetch(SHEET_URL, {
+            method: "POST", mode: "no-cors", keepalive: true,
+            body: new URLSearchParams({ name: data.get("customer"), phone: data.get("phone"), address: data.get("address"), items: lines.join(", "), total })
+        }).catch(() => {});
+        // Claude AI change END
         window.open("https://wa.me/" + SHOP_NUMBER + "?text=" + encodeURIComponent(message), "_blank");
     });
     // Claude AI change END
@@ -84,7 +91,14 @@
         button.addEventListener("click", () => {
             const qty = Number(num.textContent);
             const card = button.closest(".product-card");
-            const name = card.querySelector("h3").textContent.trim();
+            // Claude AI change START: size / color / stock
+            const say = text => { button.textContent = text; setTimeout(() => button.textContent = "Add To Cart", 1500); };
+            if (card.dataset.pick && !card.dataset.variant) return say("Age size / color bachai koro");
+            const title = card.querySelector("h3").textContent.trim();
+            const name = card.dataset.variant ? title + " (" + card.dataset.variant + ")" : title;
+            const already = cart.filter(i => i.name === title || i.name.startsWith(title + " (")).reduce((n, i) => n + i.qty, 0);
+            if (card.dataset.stock && already + qty > Number(card.dataset.stock)) return say("Eto stock nai");
+            // Claude AI change END
             const price = Number(card.querySelector("strong").textContent.replace(/[^0-9]/g, ""));
             const old = cart.find(i => i.name === name && i.price === price);
             if (old) old.qty += qty; else cart.push({ name, price, qty });   // Claude AI change

@@ -810,3 +810,29 @@ body.show-liked .products.no-liked{ display: none; }
 .qty-box + .cart-btn{ width: 100%; padding: 13px; font-size: .85rem; font-weight: 600; letter-spacing: .5px; transition: .2s; }
 .qty-box + .cart-btn:hover{ box-shadow: 0 8px 18px rgba(100,31,39,.35); transform: translateY(-2px); }
 /* Claude AI change END */
+
+/* Claude AI change START: search korle aro product */
+.products.search-only{ display: none; padding-top: 0; }
+body.searching .products.search-only,
+body.show-liked .products.search-only:not(.no-liked){ display: block; }
+/* Claude AI change END */
+
+/* Claude AI change START: product details, search ar filter */
+.filter-bar{ display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 25px; }
+.filter-bar input, .filter-bar select{ padding: 10px 15px; border: 1px solid var(--border); border-radius: 30px; background: #fff; }
+.filter-bar p{ width: 100%; text-align: center; }
+.product-card.detail{ display: grid; grid-template-columns: 1fr 1fr; max-width: 900px; margin: auto; }
+.detail:hover{ transform: none; }
+.detail .main-img{ width: 100%; }
+.thumbs{ display: flex; gap: 8px; padding: 8px; }
+.thumbs img{ width: 70px; height: 90px; object-fit: cover; border-radius: 10px; cursor: pointer; }
+.detail .product-info{ padding: 30px; }
+.detail .product-info h3{ font-size: 1.6rem; }
+.desc, .stock{ margin-bottom: 14px; line-height: 1.7; }
+.stock{ color: var(--red); font-weight: 600; }
+.options{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.options button{ padding: 7px 14px; border: 1px solid var(--border); border-radius: 20px; background: #fff; }
+.options button.on{ background: var(--red); color: #fff; }
+.detail.sold-out .cart-btn, .detail.sold-out .qty-box{ pointer-events: none; opacity: .4; }
+@media(max-width:700px){ .product-card.detail{ grid-template-columns: 1fr; } }
+/* Claude AI change END */
