@@ -836,3 +836,9 @@ body.show-liked .products.search-only:not(.no-liked){ display: block; }
 .detail.sold-out .cart-btn, .detail.sold-out .qty-box{ pointer-events: none; opacity: .4; }
 @media(max-width:700px){ .product-card.detail{ grid-template-columns: 1fr; } }
 /* Claude AI change END */
+
+/* Claude AI change START: customer dashboard */
+.dash{ max-width: 700px; margin: 0 auto 20px; padding: 25px; background: var(--cream); border: 1px solid var(--border); border-radius: 20px; }
+.dash h3{ color: var(--red); margin-bottom: 12px; }
+.dash p{ white-space: pre-line; padding: 8px 0; border-bottom: 1px solid var(--border); line-height: 1.7; }
+/* Claude AI change END */

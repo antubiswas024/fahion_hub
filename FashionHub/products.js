@@ -85,10 +85,39 @@
         const thumb = document.createElement("img");
         thumb.alt = name;
         thumb.onerror = () => thumb.remove();
-        thumb.onclick = () => main.src = src;
+        thumb.onclick = () => { main.src = src; detail.querySelector(".main-img + img").hidden = true; };
         thumb.src = src;
         detail.querySelector(".thumbs").append(thumb);
     });
+
+    // Claude AI change START: ek chobi-tei rong bodlano (shirt_1.jpg er jonno shirt_1_cut.png lagbe)
+    const FILTERS = {
+        Blue: "brightness(.65) sepia(1) saturate(5) hue-rotate(175deg)",
+        Red: "brightness(.75) sepia(1) saturate(7) hue-rotate(-40deg)",
+        Green: "brightness(.8) sepia(1) saturate(4) hue-rotate(70deg)",
+        Maroon: "brightness(.45) sepia(1) saturate(6) hue-rotate(-45deg)",
+        Brown: "brightness(.6) sepia(1) saturate(2.5) hue-rotate(-10deg)",
+        Gold: "brightness(.95) sepia(1) saturate(3)",
+        Silver: "grayscale(1) brightness(.9)",
+        Grey: "grayscale(1) brightness(.65)",
+        Black: "grayscale(1) brightness(.25)"
+    };
+    const wrap = document.createElement("div");
+    wrap.style.position = "relative";
+    main.before(wrap);
+    const cut = document.createElement("img");
+    cut.alt = "";
+    cut.hidden = true;
+    cut.style.cssText = "position:absolute;top:0;left:0;width:100%;height:100%";
+    wrap.append(main, cut);
+    function tint(color) {
+        if (!FILTERS[color]) { cut.hidden = true; return; }   // White = ashol chobi
+        cut.style.filter = FILTERS[color];
+        cut.onload = () => cut.hidden = chosen.Color !== color;
+        cut.onerror = () => cut.hidden = true;
+        cut.src = img.replace(/\.\w+$/, "_cut.png") + "?" + color;
+    }
+    // Claude AI change END
 
     const chosen = {};
     const groups = [["Size", info.sizes], ["Color", info.colors]].filter(g => g[1].length);
@@ -109,7 +138,8 @@
                     const src = img.replace(/(\.\w+)$/, "_" + value.toLowerCase() + "$1");
                     const test = new Image();
                     test.onload = () => { if (chosen.Color === value) main.src = src; };
-                    test.onerror = () => { if (chosen.Color === value) main.src = img; };   // chobi na thakle ager chobi
+                    test.onerror = () => { if (chosen.Color === value) { main.src = img; tint(value); } };   // alada chobi na thakle rong bodlao
+                    cut.hidden = true;
                     test.src = src;
                 }
                 // Claude AI change END

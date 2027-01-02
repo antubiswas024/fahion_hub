@@ -52,9 +52,25 @@
             body: new URLSearchParams({ name: data.get("customer"), phone: data.get("phone"), address: data.get("address"), items: lines.join(", "), total })
         }).catch(() => {});
         // Claude AI change END
+        // Claude AI change START: dashboard er jonno order ar info ei browser e save
+        try {
+            const orders = JSON.parse(localStorage.getItem("fashionhub-orders")) || [];
+            orders.unshift({ date: new Date().toLocaleString("en-GB"), items: lines, total, name: data.get("customer"), phone: data.get("phone"), address: data.get("address") });
+            localStorage.setItem("fashionhub-orders", JSON.stringify(orders));
+            localStorage.setItem("fashionhub-customer", JSON.stringify({ name: data.get("customer"), phone: data.get("phone"), address: data.get("address") }));
+        } catch (e) {}
+        // Claude AI change END
         window.open("https://wa.me/" + SHOP_NUMBER + "?text=" + encodeURIComponent(message), "_blank");
     });
     // Claude AI change END
+
+    // Claude AI change: ager info form e nije boshbe
+    try {
+        const saved = JSON.parse(localStorage.getItem("fashionhub-customer")) || {};
+        form.elements.customer.value = saved.name || "";
+        form.elements.phone.value = saved.phone || "";
+        form.elements.address.value = saved.address || "";
+    } catch (e) {}
 
     function draw() {
         try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {}
@@ -71,6 +87,9 @@
         const total = cart.reduce((n, i) => n + i.price * i.qty, 0);
         panel.append(el("strong", "Total: ৳ " + total.toLocaleString("en-US"), "display:block;margin-top:12px;color:#641f27"));
         if (cart.length) panel.append(form);
+        const account = el("a", "👤 My Dashboard", "display:block;margin-top:14px;color:#641f27;font-weight:600");   // Claude AI change
+        account.href = "dashboard.html";
+        panel.append(account);
     }
 
     document.querySelectorAll(".cart-btn").forEach(button => {

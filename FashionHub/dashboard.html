@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Fashion.css">
+    <title>My Dashboard - FashionHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Channel-CodeXalt -->
+    <!-- Start 28/8/2026 T-22:27sec, T39:06:06-->
+    <!-- 29/08/2026 T-25:51sec, T1:00:48sec -->
+    <!-- 30/08/2026 T-35:29sec, T1:10:48sec -->
+    <!-- 03/09/2026 T-43:22sec, T1:01:02sec -->
+    <!-- 05/09/2026 T51:43sec, T1:24m -->
+    <!-- 05/09/2026 T56:05sec, T51:46m -->
+    <!-- 6/9/2026 T:01:23:50sec -->
+    <!-- 07/09/2026 T:01:43:00sec -->
+    <!-- 07/09/2026 T-27:42:42sec Finished Project-->
+
+
+</head>
+<body>
+<!-- Claude AI change: customer dashboard -->
+<section class="category-page">
+    <a href="index.html" class="secondary-btn back-link">← Home</a>
+    <div class="section-title"><h2>My Dashboard</h2></div>
+    <div class="dash"><h3>Amar Info</h3><div id="info"></div></div>
+    <div class="dash"><h3>Amar Order</h3><div id="orders"></div></div>
+    <div class="dash"><h3>Wishlist</h3><div id="wish"></div></div>
+</section>
+<script>
+const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
+function fill(id, lines, empty) {
+    (lines.length ? lines : [empty]).forEach(text => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        document.getElementById(id).append(p);
+    });
+}
+const me = read("fashionhub-customer");
+fill("info", me ? ["Naam: " + me.name, "Phone: " + me.phone, "Thikana: " + me.address] : [], "Prothom order dile info ekhane ashbe");
+fill("orders", (read("fashionhub-orders") || []).map(o => o.date + (o.name ? "\nNaam: " + o.name + "\nPhone: " + o.phone + "\nThikana: " + o.address : "") + "\n" + o.items.join("\n") + "\nTotal: ৳ " + o.total), "Ekhono kono order nai");
+fill("wish", read("fashionhub-wishlist") || [], "Wishlist khali");
+</script>
+</body>
+</html>
