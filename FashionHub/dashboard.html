@@ -28,8 +28,8 @@
 <section class="category-page">
     <a href="index.html" class="secondary-btn back-link">← Home</a>
     <div class="section-title"><h2>My Dashboard</h2></div>
-    <div class="dash"><h3>Amar Info</h3><div id="info"></div></div>
-    <div class="dash"><h3>Amar Order</h3><div id="orders"></div></div>
+    <div class="dash"><h3>My Info</h3><div id="info"></div></div>
+    <div class="dash"><h3>My Order</h3><div id="orders"></div></div>
     <div class="dash"><h3>Wishlist</h3><div id="wish"></div></div>
 </section>
 <script>
@@ -42,8 +42,8 @@ function fill(id, lines, empty) {
     });
 }
 const me = read("fashionhub-customer");
-fill("info", me ? ["Naam: " + me.name, "Phone: " + me.phone, "Thikana: " + me.address] : [], "Prothom order dile info ekhane ashbe");
-fill("orders", (read("fashionhub-orders") || []).map(o => o.date + (o.name ? "\nNaam: " + o.name + "\nPhone: " + o.phone + "\nThikana: " + o.address : "") + "\n" + o.items.join("\n") + "\nTotal: ৳ " + o.total), "Ekhono kono order nai");
+fill("info", me ? ["Name: " + me.name, "Phone: " + me.phone, "Address: " + me.address] : [], "Prothom order dile info ekhane ashbe");
+fill("orders", (read("fashionhub-orders") || []).map(o => o.date + (o.name ? "\nName: " + o.name + "\nPhone: " + o.phone + "\nThikana: " + o.address : "") + "\n" + o.items.join("\n") + "\nTotal: ৳ " + o.total), "Ekhono kono order nai");
 fill("wish", read("fashionhub-wishlist") || [], "Wishlist khali");
 </script>
 </body>
