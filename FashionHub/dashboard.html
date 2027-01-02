@@ -42,9 +42,9 @@ function fill(id, lines, empty) {
     });
 }
 const me = read("fashionhub-customer");
-fill("info", me ? ["Name: " + me.name, "Phone: " + me.phone, "Address: " + me.address] : [], "Prothom order dile info ekhane ashbe");
+fill("info", me ? ["Name: " + me.name, "Phone: " + me.phone, "Address: " + me.address] : [], "Your first order details will appear here.");
 fill("orders", (read("fashionhub-orders") || []).map(o => o.date + (o.name ? "\nName: " + o.name + "\nPhone: " + o.phone + "\nThikana: " + o.address : "") + "\n" + o.items.join("\n") + "\nTotal: ৳ " + o.total), "Ekhono kono order nai");
-fill("wish", read("fashionhub-wishlist") || [], "Wishlist khali");
+fill("wish", read("fashionhub-wishlist") || [], "Wishlist empty");
 </script>
 </body>
 </html>
